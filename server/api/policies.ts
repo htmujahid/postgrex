@@ -1,0 +1,45 @@
+import { Router } from 'express'
+
+import { query } from '../db.ts'
+import { connectionOf, requireConnection } from '../session.ts'
+import { listRoles as listOwnerRoles } from '../sql/database.sql.ts'
+import { listPolicies, listPolicyTables } from '../sql/policy.sql.ts'
+
+const router = Router()
+
+router.use(requireConnection)
+
+router.get('/', async (req, res) => {
+  const schema = req.query.schema
+  if (typeof schema !== 'string' || !schema) {
+    res.status(400).json({ error: 'Missing schema parameter' })
+    return
+  }
+  try {
+    const { rows } = await query(connectionOf(res), listPolicies, [schema])
+    res.json(rows)
+  } catch (err) {
+    res.status(503).json({
+      error: 'Database unavailable',
+      detail: err instanceof Error ? err.message : String(err),
+    })
+  }
+})
+
+router.get('/options', async (_req, res) => {
+  try {
+    const connection = connectionOf(res)
+    const [tables, roles] = await Promise.all([
+      query(connection, listPolicyTables),
+      query(connection, listOwnerRoles),
+    ])
+    res.json({ tables: tables.rows, roles: roles.rows })
+  } catch (err) {
+    res.status(503).json({
+      error: 'Database unavailable',
+      detail: err instanceof Error ? err.message : String(err),
+    })
+  }
+})
+
+export default router

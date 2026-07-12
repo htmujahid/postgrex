@@ -1,0 +1,41 @@
+import { Router } from 'express'
+
+import { query } from '../db.ts'
+import { connectionOf, requireConnection } from '../session.ts'
+import { listSchemaNames } from '../sql/schema.sql.ts'
+import { listTextSearchParsers } from '../sql/text-search-parser.sql.ts'
+
+const router = Router()
+
+router.use(requireConnection)
+
+router.get('/', async (req, res) => {
+  const schema = req.query.schema
+  if (typeof schema !== 'string' || !schema) {
+    res.status(400).json({ error: 'Missing schema parameter' })
+    return
+  }
+  try {
+    const { rows } = await query(connectionOf(res), listTextSearchParsers, [schema])
+    res.json(rows)
+  } catch (err) {
+    res.status(503).json({
+      error: 'Database unavailable',
+      detail: err instanceof Error ? err.message : String(err),
+    })
+  }
+})
+
+router.get('/options', async (_req, res) => {
+  try {
+    const { rows } = await query(connectionOf(res), listSchemaNames)
+    res.json({ schemas: rows })
+  } catch (err) {
+    res.status(503).json({
+      error: 'Database unavailable',
+      detail: err instanceof Error ? err.message : String(err),
+    })
+  }
+})
+
+export default router

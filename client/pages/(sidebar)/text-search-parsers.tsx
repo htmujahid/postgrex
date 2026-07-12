@@ -1,0 +1,33 @@
+import { BookOpenIcon } from "lucide-react"
+
+import { TextSearchParsersTable } from "@/components/text-search-parsers/text-search-parsers-table"
+import { PageHeader } from "@/components/layouts/page-header"
+import { Button } from "@/components/ui/button"
+
+export default function TextSearchParsersPage() {
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 p-8">
+      <PageHeader
+        title="Text Search Parsers"
+        description="How documents are split into tokens."
+        actions={
+          <Button
+            variant="outline"
+            size="sm"
+            render={
+              <a
+                href="https://www.postgresql.org/docs/current/textsearch.html"
+                target="_blank"
+                rel="noreferrer"
+              />
+            }
+          >
+            <BookOpenIcon />
+            Docs
+          </Button>
+        }
+      />
+      <TextSearchParsersTable />
+    </div>
+  )
+}
