@@ -23,7 +23,7 @@ if (config.isDev) {
   const dist = path.resolve(import.meta.dirname, '../client')
   app.use(express.static(dist))
   app.use((_req, res) => {
-    res.sendFile(path.join(dist, 'index.html'))
+    res.sendFile('index.html', { root: dist })
   })
 }
 
