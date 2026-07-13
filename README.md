@@ -14,7 +14,7 @@ telemetry.
 ## Quick start
 
 ```sh
-npx postgrex
+npx usepostgrex
 ```
 
 This starts a local server on **http://localhost:3003**. Open it in your
@@ -23,7 +23,7 @@ browser and connect with your PostgreSQL credentials.
 Use a different port with `PORT`:
 
 ```sh
-PORT=8080 npx postgrex
+PORT=8080 npx usepostgrex
 ```
 
 ## Features
