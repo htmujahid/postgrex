@@ -57,21 +57,3 @@ serves one browser at a time, and holds your connection credentials in an
 encrypted, httpOnly cookie for the life of the session — nothing is written
 to disk or sent anywhere else. It isn't designed to be exposed to the network
 or shared across multiple concurrent users.
-
-## Development
-
-Requires [Docker](https://www.docker.com/) for a local PostgreSQL instance.
-
-```sh
-npm install
-docker compose up -d   # postgres on :5432, seeded with a demo database
-npm run dev            # http://localhost:3003
-```
-
-Other scripts:
-
-```sh
-npm run build   # emits dist/client + dist/server
-npm run start   # runs the production build
-npm run lint    # oxlint
-```
