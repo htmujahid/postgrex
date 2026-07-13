@@ -1,6 +1,6 @@
 {
   "name": "postgrex",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "A local, single-user PostgreSQL GUI client.",
   "type": "module",
   "bin": {
