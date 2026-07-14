@@ -50,6 +50,31 @@ PORT=8080 npx usepostgrex
 - Node.js 20 or later
 - A reachable PostgreSQL server (local or remote)
 
+## Future improvements
+
+Ideas under consideration, not yet implemented:
+
+- **Command palette (Cmd+K)** — fuzzy jump to any page, table, or object.
+- **Dashboard charts** — connection count, cache hit ratio, transaction rate,
+  and table size growth over time.
+- **SSL/TLS and SSH tunnel support** — connect to databases behind a bastion
+  or requiring encrypted connections (RDS, Supabase, Cloud SQL, etc.).
+- **Inline editable data grid** — edit table rows directly, with a generated
+  SQL preview before committing.
+- **Query editor upgrades** — saved queries, query history, multi-tab
+  queries, and a visual `EXPLAIN ANALYZE` plan viewer.
+- **Global search** — search across table/column/function/index names
+  cluster-wide, not just per-page.
+- **Scheduled backups** — recurring backup triggers, not just on-demand.
+- **ER diagram view** — auto-generated schema diagrams with foreign key
+  edges.
+- **pg_stat_statements integration** — surface slow queries by total time and
+  call count.
+- **Vacuum/bloat advisor** — table and index bloat estimates with one-click
+  `VACUUM`/`ANALYZE`.
+- **Schema diff** — compare two schemas (or against a snapshot) and generate
+  a DDL migration script.
+
 ## Notes
 
 postgrex is built for **local, single-user use**: it runs on your machine,
