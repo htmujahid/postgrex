@@ -54,7 +54,6 @@ PORT=8080 npx usepostgrex
 
 Ideas under consideration, not yet implemented:
 
-- **Command palette (Cmd+K)** — fuzzy jump to any page, table, or object.
 - **Dashboard charts** — connection count, cache hit ratio, transaction rate,
   and table size growth over time.
 - **SSL/TLS and SSH tunnel support** — connect to databases behind a bastion
