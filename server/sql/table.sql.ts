@@ -13,6 +13,35 @@ SELECT n.nspname AS schema,
  ORDER BY c.relname
 `
 
+export const listTableColumns = `
+SELECT a.attnum AS "position",
+       a.attname AS name,
+       format_type(a.atttypid, a.atttypmod) AS "dataType",
+       NOT a.attnotnull AS nullable,
+       pg_get_expr(ad.adbin, ad.adrelid) AS "default",
+       EXISTS (
+         SELECT 1 FROM pg_constraint pk
+          WHERE pk.conrelid = c.oid AND pk.contype = 'p' AND a.attnum = ANY (pk.conkey)
+       ) AS "isPrimaryKey",
+       EXISTS (
+         SELECT 1 FROM pg_constraint uq
+          WHERE uq.conrelid = c.oid AND uq.contype = 'u' AND a.attnum = ANY (uq.conkey)
+       ) AS "isUnique",
+       EXISTS (
+         SELECT 1 FROM pg_constraint fk
+          WHERE fk.conrelid = c.oid AND fk.contype = 'f' AND a.attnum = ANY (fk.conkey)
+       ) AS "isForeignKey"
+  FROM pg_attribute a
+  JOIN pg_class c ON c.oid = a.attrelid
+  JOIN pg_namespace n ON n.oid = c.relnamespace
+  LEFT JOIN pg_attrdef ad ON ad.adrelid = c.oid AND ad.adnum = a.attnum
+ WHERE n.nspname = $1
+   AND c.relname = $2
+   AND a.attnum > 0
+   AND NOT a.attisdropped
+ ORDER BY a.attnum
+`
+
 export const listColumnTypes = `
 SELECT format_type(t.oid, NULL) AS name,
        CASE

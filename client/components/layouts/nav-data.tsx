@@ -5,6 +5,7 @@ import {
   FolderTreeIcon,
   LayoutDashboardIcon,
   ServerIcon,
+  Table2Icon,
   TerminalIcon,
   TerminalSquareIcon,
   WrenchIcon,
@@ -21,6 +22,11 @@ export const navData = {
       title: "Overview",
       url: "/",
       icon: <LayoutDashboardIcon />,
+    },
+    {
+      title: "Table Editor",
+      url: "/table-editor",
+      icon: <Table2Icon />,
     },
     {
       title: "SQL Editor",

@@ -70,6 +70,7 @@ const TextSearchParsersPage = lazy(
 const TextSearchTemplatesPage = lazy(
   () => import("@/pages/(sidebar)/text-search-templates"),
 )
+const TableEditorPage = lazy(() => import("@/pages/(sidebar)/table-editor"))
 const QueryPage = lazy(() => import("@/pages/(sidebar)/query"))
 const TerminalPage = lazy(() => import("@/pages/(sidebar)/terminal"))
 const ImportExportPage = lazy(() => import("@/pages/(sidebar)/import-export"))
@@ -153,6 +154,7 @@ export function App() {
             element={<TextSearchTemplatesPage />}
           />
           {/* Tools */}
+          <Route path="table-editor" element={<TableEditorPage />} />
           <Route path="query" element={<QueryPage />} />
           <Route path="terminal" element={<TerminalPage />} />
           <Route path="import-export" element={<ImportExportPage />} />

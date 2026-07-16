@@ -5,6 +5,7 @@ import { api } from "@/lib/api"
 import {
   alterTableSql,
   createTableSql,
+  deleteTableRowsSql,
   dropTableSql,
   type AlterTableChanges,
   type CreateTableOptions,
@@ -53,4 +54,8 @@ export async function alterTable(changes: AlterTableChanges) {
 
 export function dropTable(schema: string, name: string) {
   return runQuery(dropTableSql(schema, name))
+}
+
+export function deleteTableRows(schema: string, name: string, ctids: string[]) {
+  return runQuery(deleteTableRowsSql(schema, name, ctids))
 }

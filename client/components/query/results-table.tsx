@@ -10,7 +10,7 @@ import {
 
 const HEAD = "text-xs tracking-wider text-muted-foreground uppercase"
 
-function formatCell(value: unknown) {
+export function formatCell(value: unknown) {
   if (value === null || value === undefined) {
     return <span className="text-muted-foreground/60 italic">NULL</span>
   }

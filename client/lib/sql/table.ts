@@ -1,4 +1,4 @@
-import { quoteIdent } from "@/lib/sql/utils"
+import { quoteIdent, quoteLiteral } from "@/lib/sql/utils"
 
 export type TableColumn = {
   name: string
@@ -77,4 +77,75 @@ export function alterTableSql(changes: AlterTableChanges): string[] {
 
 export function dropTableSql(schema: string, name: string): string {
   return `DROP TABLE ${quoteIdent(schema)}.${quoteIdent(name)}`
+}
+
+export function deleteTableRowsSql(
+  schema: string,
+  name: string,
+  ctids: string[],
+): string {
+  const target = `${quoteIdent(schema)}.${quoteIdent(name)}`
+  const values = ctids.map((ctid) => quoteLiteral(ctid)).join(", ")
+  return `DELETE FROM ${target} WHERE ctid = ANY (ARRAY[${values}]::tid[])`
+}
+
+export const FILTER_OPERATORS = [
+  "=",
+  "<>",
+  ">",
+  "<",
+  ">=",
+  "<=",
+  "like",
+  "ilike",
+  "is null",
+  "is not null",
+] as const
+
+export type FilterOperator = (typeof FILTER_OPERATORS)[number]
+
+export type TableFilter = {
+  column: string
+  operator: FilterOperator
+  value: string
+}
+
+export type TableSort = {
+  column: string
+  direction: "asc" | "desc"
+}
+
+export function whereClauseSql(filter: TableFilter | undefined): string {
+  if (!filter?.column) return ""
+  const column = quoteIdent(filter.column)
+  switch (filter.operator) {
+    case "is null":
+      return `WHERE ${column} IS NULL`
+    case "is not null":
+      return `WHERE ${column} IS NOT NULL`
+    case "like":
+    case "ilike":
+      return filter.value
+        ? `WHERE ${column}::text ${filter.operator.toUpperCase()} ${quoteLiteral(filter.value)}`
+        : ""
+    default:
+      return filter.value
+        ? `WHERE ${column} ${filter.operator} ${quoteLiteral(filter.value)}`
+        : ""
+  }
+}
+
+export function orderByClauseSql(sort: TableSort | undefined): string {
+  if (!sort?.column) return ""
+  return `ORDER BY ${quoteIdent(sort.column)} ${sort.direction === "desc" ? "DESC" : "ASC"}`
+}
+
+export function limitClauseSql(limit: number | undefined): string {
+  if (limit === undefined || !Number.isFinite(limit) || limit <= 0) return ""
+  return `LIMIT ${Math.trunc(limit)}`
+}
+
+export function offsetClauseSql(offset: number | undefined): string {
+  if (offset === undefined || !Number.isFinite(offset) || offset <= 0) return ""
+  return `OFFSET ${Math.trunc(offset)}`
 }

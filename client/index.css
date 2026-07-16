@@ -117,6 +117,25 @@
     --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+.rdg-postgrex {
+    --rdg-font-size: 0.75rem;
+    --rdg-color: var(--foreground);
+    --rdg-border-color: var(--border);
+    --rdg-summary-border-color: var(--border);
+    --rdg-background-color: var(--background);
+    --rdg-header-background-color: var(--background);
+    --rdg-header-draggable-background-color: var(--muted);
+    --rdg-row-hover-background-color: var(--muted);
+    --rdg-row-selected-background-color: var(--accent);
+    --rdg-row-selected-hover-background-color: var(--accent);
+    --rdg-selection-color: var(--ring);
+    --rdg-checkbox-focus-color: var(--ring);
+    accent-color: var(--primary);
+    font-family: var(--font-mono);
+    block-size: 100%;
+    inline-size: 100%;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
