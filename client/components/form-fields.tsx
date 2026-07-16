@@ -49,14 +49,16 @@ export function TextField<TFieldValues extends FieldValues>({
   placeholder,
   type,
   min,
+  disabled,
   className,
 }: {
   control: Control<TFieldValues>
   name: FieldPathByValue<TFieldValues, string>
-  label: string
+  label: React.ReactNode
   placeholder?: string
   type?: React.ComponentProps<"input">["type"]
   min?: number
+  disabled?: boolean
   className?: string
 }) {
   return (
@@ -75,6 +77,7 @@ export function TextField<TFieldValues extends FieldValues>({
             placeholder={placeholder}
             type={type}
             min={min}
+            disabled={disabled}
             aria-invalid={fieldState.invalid}
           />
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

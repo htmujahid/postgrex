@@ -4,6 +4,7 @@ import type { ColumnInfo } from "@/data/columns"
 import type { SchemaInfo } from "@/data/schemas"
 import type { TableInfo } from "@/data/tables"
 import { FILTER_OPERATORS, type FilterOperator } from "@/lib/sql/table"
+import { CreateRowDrawer } from "@/components/table-editor/create-row-drawer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -204,6 +205,12 @@ export function TableEditorToolbar({
         value={offsetInput}
         onChange={(event) => setOffset(event.target.value)}
       />
+
+      {table !== "" && columns && columns.length > 0 && (
+        <div className="ml-auto">
+          <CreateRowDrawer schema={schema} table={table} columns={columns} />
+        </div>
+      )}
     </div>
   )
 }

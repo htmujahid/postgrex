@@ -19,6 +19,7 @@ SELECT a.attnum AS "position",
        format_type(a.atttypid, a.atttypmod) AS "dataType",
        NOT a.attnotnull AS nullable,
        pg_get_expr(ad.adbin, ad.adrelid) AS "default",
+       a.attidentity <> '' AS "isIdentity",
        EXISTS (
          SELECT 1 FROM pg_constraint pk
           WHERE pk.conrelid = c.oid AND pk.contype = 'p' AND a.attnum = ANY (pk.conkey)

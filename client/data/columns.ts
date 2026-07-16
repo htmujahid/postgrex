@@ -8,6 +8,7 @@ export type ColumnInfo = {
   dataType: string
   nullable: boolean
   default: string | null
+  isIdentity: boolean
   isPrimaryKey: boolean
   isUnique: boolean
   isForeignKey: boolean

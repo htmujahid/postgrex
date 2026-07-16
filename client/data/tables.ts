@@ -7,8 +7,10 @@ import {
   createTableSql,
   deleteTableRowsSql,
   dropTableSql,
+  insertRowSql,
   type AlterTableChanges,
   type CreateTableOptions,
+  type InsertColumnValue,
 } from "@/lib/sql/table"
 
 export type TableInfo = {
@@ -58,4 +60,12 @@ export function dropTable(schema: string, name: string) {
 
 export function deleteTableRows(schema: string, name: string, ctids: string[]) {
   return runQuery(deleteTableRowsSql(schema, name, ctids))
+}
+
+export function insertTableRow(
+  schema: string,
+  name: string,
+  values: InsertColumnValue[],
+) {
+  return runQuery(insertRowSql(schema, name, values))
 }

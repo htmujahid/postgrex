@@ -89,6 +89,34 @@ export function deleteTableRowsSql(
   return `DELETE FROM ${target} WHERE ctid = ANY (ARRAY[${values}]::tid[])`
 }
 
+export type InsertColumnValue = {
+  column: string
+  dataType: string | undefined
+  value: string
+  useDefault: boolean
+}
+
+export function insertRowSql(
+  schema: string,
+  name: string,
+  values: InsertColumnValue[],
+): string {
+  const target = `${quoteIdent(schema)}.${quoteIdent(name)}`
+  const included = values.filter((entry) => !entry.useDefault)
+  if (!included.length) {
+    return `INSERT INTO ${target} DEFAULT VALUES`
+  }
+  const names = included.map((entry) => quoteIdent(entry.column)).join(", ")
+  const literals = included
+    .map((entry) =>
+      entry.value === ""
+        ? "NULL"
+        : `${quoteLiteral(entry.value)}${entry.dataType ? `::${entry.dataType}` : ""}`,
+    )
+    .join(", ")
+  return `INSERT INTO ${target} (${names}) VALUES (${literals})`
+}
+
 export const FILTER_OPERATORS = [
   "=",
   "<>",
