@@ -22,7 +22,8 @@ client/            React SPA (Vite, path alias @ → client/)
 ├── pages/         presentation only (see rules below)
 └── components/
     ├── [domain]/  self-fetching feature components (e.g. dashboard/)
-    ├── form-fields.tsx  shared react-hook-form field wrappers (TextField, …)
+    ├── form/      shared react-hook-form field wrappers, one per field
+    │              type (text-field.tsx, switch-field.tsx, …)
     ├── layouts/   sidebar, nav, page-header, sidebar-layout
     └── ui/        shadcn/base-ui primitives — no app logic here
 ```
