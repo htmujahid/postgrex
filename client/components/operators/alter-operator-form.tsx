@@ -5,7 +5,7 @@ import * as z from "zod"
 import type { OperatorInfo, OperatorOptions } from "@/data/operators"
 import { alterOperatorSql } from "@/lib/sql/operator"
 import { toAlterOperatorChanges } from "@/components/operators/operator-sql"
-import { SelectField } from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

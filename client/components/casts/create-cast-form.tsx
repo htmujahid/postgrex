@@ -4,7 +4,8 @@ import * as z from "zod"
 
 import { createCastSql } from "@/lib/sql/cast"
 import { toCreateCastOptions } from "@/components/casts/cast-sql"
-import { SelectField, TextField } from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

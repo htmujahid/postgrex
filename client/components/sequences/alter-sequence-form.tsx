@@ -5,11 +5,9 @@ import * as z from "zod"
 import type { SequenceInfo, SequenceOptions } from "@/data/sequences"
 import { alterSequenceSql } from "@/lib/sql/sequence"
 import { toAlterSequenceChanges } from "@/components/sequences/sequence-sql"
-import {
-  SelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

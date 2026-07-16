@@ -8,12 +8,10 @@ import type {
 } from "@/data/subscriptions"
 import { alterSubscriptionSql } from "@/lib/sql/subscription"
 import { toAlterSubscriptionChanges } from "@/components/subscriptions/subscription-sql"
-import {
-  SelectField,
-  SwitchField,
-  TextareaField,
-  TextField,
-} from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
+import { TextareaField } from "@/components/form/textarea-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

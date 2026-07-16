@@ -5,11 +5,9 @@ import * as z from "zod"
 import type { IndexOptions } from "@/data/indexes"
 import { createIndexSql } from "@/lib/sql/index"
 import { toCreateIndexOptions } from "@/components/indexes/index-sql"
-import {
-  SelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

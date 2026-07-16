@@ -5,12 +5,10 @@ import * as z from "zod"
 import type { PublicationInfo, PublicationOptions } from "@/data/publications"
 import { alterPublicationSql } from "@/lib/sql/publication"
 import { toAlterPublicationChanges } from "@/components/publications/publication-sql"
-import {
-  MultiSelectField,
-  SelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { MultiSelectField } from "@/components/form/multi-select-field"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

@@ -5,11 +5,9 @@ import * as z from "zod"
 import type { RoleInfo, RoleOptions } from "@/data/roles"
 import { alterRoleSql } from "@/lib/sql/role"
 import { toAlterRoleChanges } from "@/components/roles/role-sql"
-import {
-  MultiSelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { MultiSelectField } from "@/components/form/multi-select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

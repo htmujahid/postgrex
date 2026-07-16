@@ -5,12 +5,10 @@ import * as z from "zod"
 import type { OperatorClassOptions } from "@/data/operator-classes"
 import { createOperatorClassSql } from "@/lib/sql/operator-class"
 import { toCreateOperatorClassOptions } from "@/components/operator-classes/operator-class-sql"
-import {
-  FieldList,
-  SelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { FieldList } from "@/components/form/field-list"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

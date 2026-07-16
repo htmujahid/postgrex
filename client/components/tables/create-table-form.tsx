@@ -5,12 +5,10 @@ import * as z from "zod"
 import type { TableOptions } from "@/data/tables"
 import { createTableSql } from "@/lib/sql/table"
 import { toCreateTableOptions } from "@/components/tables/table-sql"
-import {
-  FieldList,
-  SelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { FieldList } from "@/components/form/field-list"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

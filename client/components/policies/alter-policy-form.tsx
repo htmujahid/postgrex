@@ -5,11 +5,9 @@ import * as z from "zod"
 import type { PolicyInfo, PolicyOptions } from "@/data/policies"
 import { alterPolicySql } from "@/lib/sql/policy"
 import { toAlterPolicyChanges } from "@/components/policies/policy-sql"
-import {
-  MultiSelectField,
-  TextField,
-  TextareaField,
-} from "@/components/form-fields"
+import { MultiSelectField } from "@/components/form/multi-select-field"
+import { TextField } from "@/components/form/text-field"
+import { TextareaField } from "@/components/form/textarea-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

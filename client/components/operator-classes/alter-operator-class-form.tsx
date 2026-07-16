@@ -8,7 +8,8 @@ import type {
 } from "@/data/operator-classes"
 import { alterOperatorClassSql } from "@/lib/sql/operator-class"
 import { toAlterOperatorClassChanges } from "@/components/operator-classes/operator-class-sql"
-import { SelectField, TextField } from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

@@ -10,11 +10,9 @@ import {
   parseOptionsInput,
 } from "@/lib/sql/utils"
 import { toAlterForeignTableChanges } from "@/components/foreign-tables/foreign-table-sql"
-import {
-  SelectField,
-  TextareaField,
-  TextField,
-} from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
+import { TextareaField } from "@/components/form/textarea-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

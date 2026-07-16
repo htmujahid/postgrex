@@ -5,11 +5,9 @@ import * as z from "zod"
 import type { TriggerOptions } from "@/data/triggers"
 import { createTriggerSql } from "@/lib/sql/trigger"
 import { toCreateTriggerOptions } from "@/components/triggers/trigger-sql"
-import {
-  MultiSelectField,
-  SelectField,
-  TextField,
-} from "@/components/form-fields"
+import { MultiSelectField } from "@/components/form/multi-select-field"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

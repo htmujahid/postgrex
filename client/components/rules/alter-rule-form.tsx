@@ -5,7 +5,7 @@ import * as z from "zod"
 import type { RuleInfo } from "@/data/rules"
 import { alterRuleSql } from "@/lib/sql/rule"
 import { toAlterRuleChanges } from "@/components/rules/rule-sql"
-import { TextField } from "@/components/form-fields"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

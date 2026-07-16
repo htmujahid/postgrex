@@ -10,7 +10,7 @@ import {
   parseOptionsInput,
 } from "@/lib/sql/utils"
 import { toAlterUserMappingChanges } from "@/components/user-mappings/user-mapping-sql"
-import { TextareaField } from "@/components/form-fields"
+import { TextareaField } from "@/components/form/textarea-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

@@ -5,11 +5,9 @@ import * as z from "zod"
 import type { TypeOptions } from "@/data/types"
 import { createTypeSql } from "@/lib/sql/type"
 import { toCreateTypeOptions } from "@/components/types/type-sql"
-import {
-  FieldList,
-  SelectField,
-  TextField,
-} from "@/components/form-fields"
+import { FieldList } from "@/components/form/field-list"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

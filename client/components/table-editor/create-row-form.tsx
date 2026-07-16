@@ -5,7 +5,8 @@ import * as z from "zod"
 
 import type { ColumnInfo } from "@/data/columns"
 import { insertRowSql } from "@/lib/sql/table"
-import { SwitchField, TextField } from "@/components/form-fields"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

@@ -5,11 +5,9 @@ import * as z from "zod"
 import type { ViewInfo, ViewOptions } from "@/data/views"
 import { alterViewSql } from "@/lib/sql/view"
 import { toAlterViewChanges } from "@/components/views/view-sql"
-import {
-  SelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

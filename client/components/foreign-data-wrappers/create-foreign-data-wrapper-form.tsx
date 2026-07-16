@@ -6,11 +6,9 @@ import type { ForeignDataWrapperOptions } from "@/data/foreign-data-wrappers"
 import { createForeignDataWrapperSql } from "@/lib/sql/foreign-data-wrapper"
 import { parseOptionsInput } from "@/lib/sql/utils"
 import { toCreateForeignDataWrapperOptions } from "@/components/foreign-data-wrappers/foreign-data-wrapper-sql"
-import {
-  SelectField,
-  TextareaField,
-  TextField,
-} from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
+import { TextareaField } from "@/components/form/textarea-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

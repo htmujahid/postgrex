@@ -6,13 +6,11 @@ import type { ForeignTableOptions } from "@/data/foreign-tables"
 import { createForeignTableSql } from "@/lib/sql/foreign-table"
 import { parseOptionsInput } from "@/lib/sql/utils"
 import { toCreateForeignTableOptions } from "@/components/foreign-tables/foreign-table-sql"
-import {
-  FieldList,
-  SelectField,
-  SwitchField,
-  TextareaField,
-  TextField,
-} from "@/components/form-fields"
+import { FieldList } from "@/components/form/field-list"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
+import { TextareaField } from "@/components/form/textarea-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

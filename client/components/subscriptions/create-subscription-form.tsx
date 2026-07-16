@@ -4,11 +4,9 @@ import * as z from "zod"
 
 import { createSubscriptionSql } from "@/lib/sql/subscription"
 import { toCreateSubscriptionOptions } from "@/components/subscriptions/subscription-sql"
-import {
-  SwitchField,
-  TextareaField,
-  TextField,
-} from "@/components/form-fields"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
+import { TextareaField } from "@/components/form/textarea-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

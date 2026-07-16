@@ -8,7 +8,8 @@ import type {
 } from "@/data/statistics-objects"
 import { alterStatisticsSql } from "@/lib/sql/statistics-object"
 import { toAlterStatisticsObjectChanges } from "@/components/statistics-objects/statistics-object-sql"
-import { SelectField, TextField } from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

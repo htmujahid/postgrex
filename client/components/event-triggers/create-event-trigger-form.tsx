@@ -8,7 +8,8 @@ import {
   eventTriggerEvents,
 } from "@/lib/sql/event-trigger"
 import { toCreateEventTriggerOptions } from "@/components/event-triggers/event-trigger-sql"
-import { SelectField, TextField } from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

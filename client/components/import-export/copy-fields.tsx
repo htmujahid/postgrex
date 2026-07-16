@@ -3,7 +3,8 @@ import * as z from "zod"
 import { Controller, type Control } from "react-hook-form"
 
 import type { ImportExportOptions } from "@/data/import-export"
-import { SelectField, TextField } from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { Field, FieldLabel } from "@/components/ui/field"
 import {
   Select,

@@ -8,7 +8,8 @@ import type {
 } from "@/data/text-search-configurations"
 import { alterTextSearchConfigurationSql } from "@/lib/sql/text-search-configuration"
 import { toAlterTextSearchConfigurationChanges } from "@/components/text-search-configurations/text-search-configuration-sql"
-import { SelectField, TextField } from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

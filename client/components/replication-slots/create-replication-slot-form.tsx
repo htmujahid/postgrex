@@ -4,11 +4,9 @@ import * as z from "zod"
 
 import { createReplicationSlotSql } from "@/lib/sql/replication-slot"
 import { toCreateReplicationSlotOptions } from "@/components/replication-slots/replication-slot-sql"
-import {
-  SelectField,
-  SwitchField,
-  TextField,
-} from "@/components/form-fields"
+import { SelectField } from "@/components/form/select-field"
+import { SwitchField } from "@/components/form/switch-field"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 

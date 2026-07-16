@@ -5,7 +5,7 @@ import * as z from "zod"
 import type { IndexInfo } from "@/data/indexes"
 import { alterIndexSql } from "@/lib/sql/index"
 import { toAlterIndexChanges } from "@/components/indexes/index-sql"
-import { TextField } from "@/components/form-fields"
+import { TextField } from "@/components/form/text-field"
 import { SqlPreview } from "@/components/query/sql-preview"
 import { Field, FieldGroup, FieldTitle } from "@/components/ui/field"
 
