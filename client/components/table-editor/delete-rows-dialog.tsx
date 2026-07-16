@@ -35,13 +35,22 @@ export function DeleteRowsDialog({
 
   const mutation = useMutation({
     mutationFn: () => deleteTableRows(schema, table, ctids),
-    onSuccess: () => {
+    onSuccess: (result) => {
       queryClient.invalidateQueries({
         queryKey: ["table-data", schema, table],
       })
       onOpenChange(false)
       onDeleted()
-      toast.success(`Deleted ${label} from ${schema}.${table}`)
+
+      const deletedCount = result.results[0]?.rowCount ?? 0
+      if (deletedCount === 0) {
+        toast.warning(`No rows were deleted from ${schema}.${table}`, {
+          description:
+            "The database rejected or ignored the delete, possibly due to a rule or trigger.",
+        })
+      } else {
+        toast.success(`Deleted ${label} from ${schema}.${table}`)
+      }
     },
     onError: (error) => {
       toast.error(`Could not delete ${label}`, {
