@@ -39,7 +39,8 @@ PORT=8080 npx usepostgrex
   domains, operators and more, across every schema in the database.
 - **Cluster management** — databases, roles, tablespaces, and replication
   slots.
-- **SQL editor** — run arbitrary queries against the connected database.
+- **SQL editor** — run arbitrary queries against the connected database, with
+  results shown as a table or a chart.
 - **Terminal** — a `psql`-style console in the browser.
 - **Import / Export** — move data in and out of tables.
 - **Monitoring** — live activity, locks, and cumulative statistics.
@@ -54,8 +55,6 @@ PORT=8080 npx usepostgrex
 
 Ideas under consideration, not yet implemented:
 
-- **Dashboard charts** — connection count, cache hit ratio, transaction rate,
-  and table size growth over time.
 - **SSL/TLS and SSH tunnel support** — connect to databases behind a bastion
   or requiring encrypted connections (RDS, Supabase, Cloud SQL, etc.).
 - **Inline editable data grid** — edit table rows directly, with a generated

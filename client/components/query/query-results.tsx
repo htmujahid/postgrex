@@ -1,7 +1,9 @@
 import type { QueryRunResult, StatementResult } from "@/data/query"
 import { ApiError } from "@/lib/api"
+import { hasChartableData, ResultsChart } from "@/components/query/results-chart"
 import { ResultsTable } from "@/components/query/results-table"
 import { Spinner } from "@/components/ui/spinner"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export function QueryResults({
   data,
@@ -35,9 +37,17 @@ export function QueryResults({
     : "Run a query to see results · Ctrl+Enter"
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex shrink-0 items-center justify-between border-b px-4 py-1.5 text-xs text-muted-foreground">
-        <span>Results</span>
+    <Tabs defaultValue="table" className="flex h-full flex-col gap-0">
+      <div className="flex shrink-0 items-center justify-between gap-4 border-b px-4 py-1.5 text-xs text-muted-foreground">
+        <div className="flex items-center gap-3">
+          <span>Results</span>
+          {display && (
+            <TabsList variant="line">
+              <TabsTrigger value="table">Table</TabsTrigger>
+              <TabsTrigger value="chart">Chart</TabsTrigger>
+            </TabsList>
+          )}
+        </div>
         <span>{statusText}</span>
       </div>
       <div className="min-h-0 flex-1 overflow-auto">
@@ -55,7 +65,20 @@ export function QueryResults({
             </p>
           </div>
         ) : display ? (
-          <ResultsTable result={display} />
+          <>
+            <TabsContent value="table" className="h-full">
+              <ResultsTable result={display} />
+            </TabsContent>
+            <TabsContent value="chart" className="h-full">
+              {hasChartableData(display) ? (
+                <ResultsChart result={display} />
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+                  This result has no numeric columns to chart.
+                </div>
+              )}
+            </TabsContent>
+          </>
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
             {isIdle
@@ -64,6 +87,6 @@ export function QueryResults({
           </div>
         )}
       </div>
-    </div>
+    </Tabs>
   )
 }
